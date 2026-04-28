@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Link Click Simulator</title>
+    <meta
+      name="description"
+      content="Paste a dynamic link and simulate clicking it to test how it opens."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 2rem 1rem;
+        background: #f6f7fb;
+        color: #111827;
+      }
+
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        margin-top: 0;
+        color: #4b5563;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      input[type="url"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      button {
+        padding: 0.7rem 1rem;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .hint {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Dynamic Link Click Simulator</h1>
+      <p>
+        Paste your dynamic link below and click the button to simulate a link
+        click.
+      </p>
+
+      <label for="dynamicLink">Dynamic Link URL</label>
+      <input
+        id="dynamicLink"
+        type="url"
+        placeholder="https://example.com/your-dynamic-link"
+      />
+      <button id="simulateClickButton" type="button">Simulate Click</button>
+      <div class="hint">The link opens in a new tab.</div>
+    </main>
+
+    <script>
+      const linkInput = document.getElementById("dynamicLink");
+      const button = document.getElementById("simulateClickButton");
+
+      button.addEventListener("click", () => {
+        const value = linkInput.value.trim();
+
+        if (!value) {
+          alert("Please enter a dynamic link first.");
+          return;
+        }
+
+        let url;
+        try {
+          url = new URL(value);
+        } catch {
+          alert("Please enter a valid URL (including https://).");
+          return;
+        }
+
+        const anchor = document.createElement("a");
+        anchor.href = url.toString();
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      });
+    </script>
+  </body>
+</html>
